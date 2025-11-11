@@ -85,28 +85,48 @@
   <div id="pledge-count">Pledges: 3,927</div>
 
   <div id="cta">
+    <!-- TODO: replace with your real Google Form link when ready -->
     <a href="https://forms.gle/CTMPpledge" target="_blank"><button>PLEDGE NOW</button></a>
     <a href="https://linktr.ee/CTMP" target="_blank" style="margin-left: 10px;"><button>GET KIT</button></a>
   </div>
 
   <div class="share-buttons">
     <a href="https://x.com/intent/tweet?text=Every+minute+counts.+CTMP+can+end+this.+Join+us+now+https://forms.gle/CTMPpledge" target="_blank">🐦 X</a>
-    <a href="https://t.me/share/url?url=https://forms.gle/CTMPpledge&text=CTMP+ends+energy+scarcity.+Join+us+now." target="_blank">📣 Telegram</a>
+    <a href="https://t.me/share/url?url=https://forms.gle/CTMPpledge&text=CTMP+can+end+energy+scarcity.+Pledge+now." target="_blank">📣 Telegram</a>
     <a href="https://wa.me/?text=CTMP+can+end+energy+scarcity.+Pledge+now:+https://forms.gle/CTMPpledge" target="_blank">📱 WhatsApp</a>
   </div>
 
   <!-- Somber background music -->
-  <audio id="bg-music" autoplay loop>
-    <!-- Replace the src below with any somber royalty free MP3 URL you like -->
+  <audio id="bg-music" loop>
+    <!-- Replace this with the real MP3 URL when you have one -->
     <source src="https://example.com/path-to-somber-track.mp3" type="audio/mpeg">
     Your browser does not support the audio element.
   </audio>
 
+  <!-- Button to start the music (needed so browsers allow sound) -->
+  <button id="play-audio" style="margin-top:20px; background:#444; color:#fff; border:none; padding:8px 16px; border-radius:4px; cursor:pointer;">
+    🔊 Play background audio
+  </button>
+
   <script>
+    // Audio controls
+    const audio = document.getElementById('bg-music');
+    const playBtn = document.getElementById('play-audio');
+
+    playBtn.addEventListener('click', () => {
+      audio.play();
+      playBtn.style.display = 'none';
+    });
+
+    // Death counter
     let count = 1382;
     const deathsPerDay = 1382;
     const msPerDay = 86400000;
-    const msPerDeath = msPerDay / deathsPerDay;
+
+    // Speed it up so it feels alive on screen
+    const speedFactor = 60; // 60x faster than real time
+    const msPerDeath = (msPerDay / deathsPerDay) / speedFactor;
+
     const clock = document.getElementById('clock');
 
     function updateClock() {
