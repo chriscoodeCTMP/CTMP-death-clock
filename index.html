@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CTMP Death Clock</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #000;
+      color: #ff2b2b;
+      text-align: center;
+      padding: 50px 20px;
+      margin: 0;
+    }
+
+    h1 {
+      color: #fff;
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+    #clock {
+      font-size: 4em;
+      font-weight: bold;
+      text-shadow: 0 0 20px #ff0000;
+      margin: 20px 0;
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    #message, #countdown, #pledge-count {
+      font-size: 1.4em;
+      color: #ffffff;
+      margin-top: 10px;
+    }
+
+    #cta {
+      margin-top: 30px;
+    }
+
+    button {
+      background-color: #00ff00;
+      color: #000;
+      padding: 10px 20px;
+      font-size: 1.1em;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #66ff66;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .share-buttons {
+      margin-top: 20px;
+    }
+
+    .share-buttons a {
+      margin: 0 8px;
+      color: #fff;
+      font-size: 1.2em;
+    }
+
+    @media (max-width: 600px) {
+      #clock {
+        font-size: 2.5em;
+      }
+
+      #message, #countdown, #pledge-count {
+        font-size: 1.1em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>1,382 PEOPLE DIE EVERY DAY BECAUSE ENERGY IS STILL A PRIVILEGE</h1>
+  <div id="clock">1,382</div>
+  <div id="message">CTMP ends this. 300&nbsp;GW. 2.5¢/kWh. Free water.</div>
+  <div id="countdown"></div>
+  <div id="pledge-count">Pledges: 3,927</div>
+
+  <div id="cta">
+    <a href="https://forms.gle/CTMPpledge" target="_blank"><button>PLEDGE NOW</button></a>
+    <a href="https://linktr.ee/CTMP" target="_blank" style="margin-left: 10px;"><button>GET KIT</button></a>
+  </div>
+
+  <div class="share-buttons">
+    <a href="https://x.com/intent/tweet?text=Every+minute+counts.+CTMP+can+end+this.+Join+us+now+https://forms.gle/CTMPpledge" target="_blank">🐦 X</a>
+    <a href="https://t.me/share/url?url=https://forms.gle/CTMPpledge&text=CTMP+ends+energy+scarcity.+Join+us+now." target="_blank">📣 Telegram</a>
+    <a href="https://wa.me/?text=CTMP+can+end+energy+scarcity.+Pledge+now:+https://forms.gle/CTMPpledge" target="_blank">📱 WhatsApp</a>
+  </div>
+
+  <!-- Somber background music -->
+  <audio id="bg-music" autoplay loop>
+    <!-- Replace the src below with any somber royalty free MP3 URL you like -->
+    <source src="https://example.com/path-to-somber-track.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    let count = 1382;
+    const deathsPerDay = 1382;
+    const msPerDay = 86400000;
+    const msPerDeath = msPerDay / deathsPerDay;
+    const clock = document.getElementById('clock');
+
+    function updateClock() {
+      count++;
+      clock.style.opacity = 0.3;
+      setTimeout(() => {
+        clock.innerText = count.toLocaleString();
+        clock.style.opacity = 1;
+      }, 300);
+    }
+
+    setInterval(updateClock, msPerDeath);
+
+    // Countdown to 90 days from today
+    const countdownEl = document.getElementById('countdown');
+    const endDate = new Date();
+    endDate.setDate(endDate.getDate() + 90);
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = endDate - now;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      countdownEl.innerText = `Module 1 deploys in ${days}d ${hours}h ${minutes}m`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 60000);
+  </script>
+</body>
+</html>
